@@ -3,14 +3,23 @@
   position: absolute;
   bottom: 0;
   width: 100%;
-  background-color: gray;
+  background-color: #FAEB92;
   height: 50px;
   text-align: center;
-  color: white;
+  color: black;
   line-height: 50px;
 }
 .bg-color
 {
   height: 100vh;
-  background :linear-gradient(cyan,aquamarine);
+  background :linear-gradient(#FF5FCF,#9929EA);
+}
+
+.log{
+  width:400px;
+  margin-top: 100px;
+}
+
+.bg-test{
+  background: linear-gradient(130deg,#000000);
 }

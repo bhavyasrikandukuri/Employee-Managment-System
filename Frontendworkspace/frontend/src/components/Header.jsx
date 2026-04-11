@@ -10,9 +10,9 @@ function Header()
         navigate("/login");
     }
     return (
-        <nav className="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <nav className="navbar navbar-expand-lg navbar-light bg-test fixed-top">
             <div className="container">
-                <a href="" className="navbar-brand fw-bold"> BridgeSoft</a>
+                <a href="" className="navbar-brand fw-bold text-white"> BridgeSoft</a>
                 {
                     localStorage.getItem("logged") && 
                     <button className="btn btn-primary" onClick={handleLogout}> logout </button>

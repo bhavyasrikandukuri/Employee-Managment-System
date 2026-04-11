@@ -167,7 +167,7 @@ step43:
 -------	
 	Create Add button inside EmployeeList component.
 
-EmployeeList.js
+EmployeeList.jsx
 ---------------
 import React from 'react'
 import {useTypewriter,Cursor} from 'react-simple-typewriter';
@@ -228,7 +228,7 @@ step44:
 -------
 	Create a form inside CreateEmployee.js file to insert the data.
 
-CreateEmployee.js
+CreateEmployee.jsx
 --------------------------
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
@@ -464,9 +464,9 @@ step47:
 
 step48:
 ------
-	Add getAllEmployees() method inside EmployeeService.js file.
+	Add getAllEmployees() method inside EmployeeService.jsx file.
 
-EmployeeService.js
+EmployeeService.jsx
 -------------------
 import axios from 'axios';
 const EMPLOYEE_API = "http://localhost:9191/api/v1/employees";

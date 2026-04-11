@@ -1,20 +1,34 @@
-import {BrowserRouter, Routes, Route} from 'react-router-dom';
-import Header from './components/Header';
-import Footer from './components/Footer';
-import Login from './components/Login';
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Header from "./components/Header";
+import Login from "./components/Login";
+import Footer from "./components/Footer";
+import CreateEmployee from "./components/CreateEmployee";
 import './App.css';
-function App()
+import EmployeeList from "./components/EmployeeList";
+
+function PrivateRoute({ children }) 
 {
-   return(
-    <div className='bg-color'>
-          <BrowserRouter>
-            <Header/>
-              <Routes>
-                <Route path='/login' element={<Login/>}></Route>
-              </Routes>
-            <Footer/>
-          </BrowserRouter>
-    </div>
-   )
+  return localStorage.getItem("logged") ? children : <Navigate to="/login" />;
 }
+
+function App() {
+  return (
+    <div className="bg-color">
+    <BrowserRouter>
+      <Header />
+
+      <Routes>
+
+        <Route exact path="/login" element={<Login />} />
+        {/* protected pages */ }
+        <Route path="/" element={<PrivateRoute><EmployeeList/></PrivateRoute>}/>
+        <Route path="/add-emp" element={<PrivateRoute><CreateEmployee/></PrivateRoute>}/>
+      </Routes>
+
+      <Footer/>
+    </BrowserRouter>
+    </div>
+  );
+}
+
 export default App;
