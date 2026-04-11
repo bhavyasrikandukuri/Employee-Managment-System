@@ -1,0 +1,455 @@
+step23:
+-------
+	Create a EmployeeList.jsx file inside "components" folder.
+
+EmployeeList.jsx
+----------------
+function EmployeeList()
+{
+    return (
+        <div className="mt-5">
+            <h1> Employee List </h1>
+        </div>
+    )
+}
+export default EmployeeList;
+
+step24:
+-------
+	Add private router inside configuration file i.e App.jsx.
+
+App.jsx
+--------
+import {BrowserRouter, Routes, Route, Navigate} from 'react-router-dom';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import Login from './components/Login';
+import EmployeeList from './components/EmployeeList';
+import './App.css';
+
+function PrivateRouter({ children})
+{
+    return localStorage.getItem("logged") ? children : <Navigate to="/login"></Navigate>;
+}
+
+function App()
+{
+   return(
+    <div className='bg-color'>
+          <BrowserRouter>
+            <Header/>
+              <Routes>
+                <Route path="/login" element={<Login/>}></Route>
+                {/* private Pages */}
+                <Route path="/" element={<PrivateRouter><EmployeeList/></PrivateRouter>}></Route>
+              </Routes>
+            <Footer/>
+          </BrowserRouter>
+    </div>
+   )
+}
+export default App;
+
+step25:
+-------
+	Create a "services" folder inside "src" folder.
+
+
+step26:
+-------
+	Create a "AuthService.jsx" file inside "services" folder
+
+AuthService.jsx
+-----------------
+import axios from 'axios';
+const AUTH_API = "http://localhost:9191/auth/api/login";
+class AuthService
+{
+    login(user)
+    {
+        return axios.post(AUTH_API,user);
+    }
+}
+export default new AuthService();
+
+
+step27:
+-------
+	Add the logic inside Login.jsx file.
+
+Login.jsx
+----------
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import AuthService from "../services/AuthService";
+function Login()
+{
+    const [user,setUser] = useState({username:"",password:""});
+    const [error,setError] = useState("");
+    const navigate = useNavigate();
+
+    const handleClick=(e)=>{
+        e.preventDefault();
+        AuthService.login(user).then(res=>{
+            if(res.data === true)
+            {
+                  localStorage.setItem("logged",true);
+                  navigate("/");  
+            }
+            else
+            {
+                setError("Invalid Username and Password");   
+            }
+        })
+    }
+
+    return (
+        <div className="container mt-5 pt-1"> 
+            <div className="card mt-5 w-50 offset-3 p-5">
+                <h3 className="text-center"> Login </h3>
+
+                <label className="my-2">UserName:</label>
+                <input type="text" name="username" id="username" 
+                    className="form-control" autoComplete="off"
+                    value={user.username}
+                    onChange={(e)=> setUser({...user, username:e.target.value})}/>
+                
+                
+                <label className="my-2">Password:</label>
+                <input type="password" name="password" id="password" 
+                    className="form-control" autoComplete="off"
+                    value={user.password}
+                    onChange={(e)=> setUser({...user, password:e.target.value})}/>
+
+                {error  && <span className="text-danger text-center"> {error} </span>}                
+                
+                <button className="btn btn-primary w-100 mt-4"
+                onClick={handleClick}> Login </button>
+            </div>
+        </div>
+    )
+}
+export default Login;
+
+step28:
+-------
+	Write the logic inside EmployeeList.jsx file.
+
+EmployeeList.jsx
+----------------
+import { useState } from "react";
+function EmployeeList()
+{
+    const [employees, setEmployees] = useState([]);
+
+    return (
+        <div className="mt-5 pt-5">
+           <h3 className="text-center"> Employee List </h3>
+            <div className="container">
+                <div className="row">
+                    <table className="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th> ID  </th>
+                                <th> NAME </th>
+                                <th> DOJ </th>
+                                <th> Department </th>
+                                <th> Designation </th>
+                                <th> Actions </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {
+                                employees.map(employee => {
+                                    return <tr>
+                                                <td>{employee.id}</td>
+                                                <td>{employee.name}</td>
+                                                <td>{employee.doj}</td>
+                                                <td>{employee.dept.deptName}</td>
+                                                <td>{employee.dept.designation}</td>
+                                                <td></td>
+                                            </tr>
+                                })
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    )
+}
+export default EmployeeList;
+
+step29:
+------
+	Open new terminal,switch to project & Install react-simple-typewriter dependency.
+	ex:
+		npm install react-simple-typewriter
+
+step30:
+-------
+	Add the logic for simple type writer effect inside EmployeeList.jsx file.
+
+EmployeeList.jsx
+----------------
+import { useState } from "react";
+import {useTypewriter, Cursor} from 'react-simple-typewriter';
+function EmployeeList()
+{
+    const [employees, setEmployees] = useState([]);
+
+    const [value] = useTypewriter({
+        words : ["List", "Details", "Information"],
+        loop : true,
+        typeSpeed : 120,
+        deleteSpeed : 80
+    })
+
+    return (
+        <div className="mt-5 pt-5">
+           <h3 className="text-center"> Employee {value} <Cursor/> </h3>
+            <div className="container">
+                <div className="row mt-4">
+                    <table className="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th> ID  </th>
+                                <th> NAME </th>
+                                <th> DOJ </th>
+                                <th> Department </th>
+                                <th> Designation </th>
+                                <th> Actions </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {
+                                employees.map(employee => {
+                                    return <tr key={employee.id}>
+                                                <td>{employee.id}</td>
+                                                <td>{employee.name}</td>
+                                                <td>{employee.doj}</td>
+                                                <td>{employee.dept.deptName}</td>
+                                                <td>{employee.dept.designation}</td>
+                                                <td></td>
+                                            </tr>
+                                })
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    )
+}
+export default EmployeeList;
+
+
+Project Structure 
+------------------
+Project Structure 
+-----------------
+backend
+|
+|---src/main/java
+	|	
+	|---com.ihub.www
+	|
+	|---com.ihub.www.entity 
+		|
+		|---User.java
+		|---Employee.java
+		|---Department.java
+
+	|---com.ihub.www.repo	
+		|
+		|---UserRepository.java
+		|---EmployeeRepository.java		
+		|---DepartmentRepository.java
+
+	|---com.ihub.www.service
+		|
+		|---AuthService.java
+		|---EmployeeService.java
+	
+	|---com.ihub.www.controller
+		|
+		|---AuthController.java
+		|---EmployeeController.java
+
+	|---com.ihub.www.exception
+		|
+		|---ResourceNotFoundException.java
+
+|---src/main/resources
+	|
+	|---application.properties 
+
+|---src/test/java
+|
+|---pom.xml
+|
+
+step31:
+-------
+	Create a Employee.java file inside "com.ihub.www.entity" package.
+
+Employee.java
+-------------
+package com.ihub.www.entity;
+
+import java.util.Date;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name="employees")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class Employee 
+{
+	@Id
+	@GeneratedValue (strategy = GenerationType.IDENTITY)
+	private Long id;
+	
+	@Column
+	private String name;
+	
+	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd-MM-yyyy")
+	private Date doj;
+	
+	@OneToOne(cascade = CascadeType.ALL)
+	@JoinColumn(name = "dept_fk")
+	private Department dept;
+}
+	
+
+step32:
+------
+	Create a Department.java file inside "com.ihub.www.entity" package.
+
+Department.java
+--------------
+package com.ihub.www.entity;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class Department 
+{
+	@Id
+	@GeneratedValue (strategy = GenerationType.AUTO)
+	private Long id;
+	
+	@Column
+	private String deptName;
+	
+	@Column
+	private String designation;
+}
+
+step33:
+-----
+	Create a EmployeeRepository.java file inside "com.ihub.www.repo" package.
+
+EmployeeRepository.java
+-----------------------
+package com.ihub.www.repo;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.ihub.www.entity.Employee;
+
+@Repository
+public interface EmployeeRepository extends JpaRepository<Employee,Long>
+{
+
+}
+
+
+step34:
+------
+	Create a DepartmentRepository.java file inside "com.ihub.www.repo" package.
+
+DepartmentRepository.java 
+-------------------------
+package com.ihub.www.repo;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.ihub.www.entity.Department;
+
+@Repository
+public interface DepartmentRepository extends JpaRepository<Department,Long>
+{
+
+}
+
+step35:
+-------
+	Create a ResourceNotFoundException.java file inside "com.ihub.www.exception" 
+	package.
+
+ResourceNotFoundException.java
+-------------------------------
+package com.ihub.www.exception;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.ResponseStatus;
+
+@ResponseStatus(value = HttpStatus.BAD_REQUEST)
+public class ResourceNotFoundException extends RuntimeException 
+{
+	public ResourceNotFoundException(String message)
+	{
+		super(message);
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
