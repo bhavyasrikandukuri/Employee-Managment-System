@@ -12,7 +12,7 @@
 .bg-color
 {
   height: 100vh;
-  background :linear-gradient(#FF5FCF,#9929EA);
+  background :radial-gradient(circle,#00ee00,#7FFFD4,#00ffff);
 }
 
 .log{
@@ -20,6 +20,16 @@
   margin-top: 100px;
 }
 
+.action{
+  width: 200px;
+  padding: 100px;
+}
+
 .bg-test{
-  background: linear-gradient(130deg,#000000);
+  background: linear-gradient(180deg,#000000);
+}
+
+.simg{
+  width: 500px;
+  margin-top: 40px;
 }

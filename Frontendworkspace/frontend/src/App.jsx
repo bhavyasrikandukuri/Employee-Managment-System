@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import CreateEmployee from "./components/CreateEmployee";
 import './App.css';
 import EmployeeList from "./components/EmployeeList";
+import UpdateEmployee from "./components/UpdateEmployee";
 
 function PrivateRoute({ children }) 
 {
@@ -23,6 +24,7 @@ function App() {
         {/* protected pages */ }
         <Route path="/" element={<PrivateRoute><EmployeeList/></PrivateRoute>}/>
         <Route path="/add-emp" element={<PrivateRoute><CreateEmployee/></PrivateRoute>}/>
+        <Route path="/update-emp/:id" element={<PrivateRoute><UpdateEmployee/></PrivateRoute>}/>
       </Routes>
 
       <Footer/>
